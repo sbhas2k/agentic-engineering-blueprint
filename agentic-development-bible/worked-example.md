@@ -340,7 +340,7 @@ Keep the first comment line of each file, because the line numbers on this page 
 ORD-S2 · Orchestrator — a request with no API key crashes the notes API
 
 Follow the Agentic Development Bible in agentic-development-bible/agentic-development-bible.md
-and the steps in agentic-development-bible/bug-fix-protocol.md. Read both before you act.
+and the steps in agentic-development-bible/bug-fix-protocol.md. Read section 0 and the bug-fix steps before you act.
 
 The bug:
   A client sent a request without an api_key. The notes API crashed instead of answering.
@@ -523,7 +523,7 @@ what freezes the lane: red outside this lane, or a decision that no ruling cover
 ORD-S2 · Implementer — a request with no usable api_key gets 400
 
 Follow agentic-development-bible/agentic-development-bible.md and
-agentic-development-bible/bug-fix-protocol.md. Read both before you act.
+agentic-development-bible/bug-fix-protocol.md. Read section 0 and the bug-fix steps before you act.
 
 Owner ruling, verbatim: "A. A request with no usable api_key gets 400."
 

@@ -1,8 +1,8 @@
 # Changelog
 
-## 1.0.0 - 2026-11-29
+## 1.0.0
 
-First public edition. The method began as a private Bible; the README ([Status and versioning](README.md#status-and-versioning)) says how this edition was derived from it. New here? Start with [quick-start.md](agentic-development-bible/quick-start.md).
+First public edition. The method began as a private Bible; the README ([Status and versioning](README.md#status-and-versioning)) says how this edition was derived from it.
 
 What this edition contains:
 
