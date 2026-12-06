@@ -2,37 +2,17 @@
 
 The Agentic Development Bible, called the Bible throughout, is one file: [agentic-development-bible/agentic-development-bible.md](agentic-development-bible/agentic-development-bible.md). It is a method for building software with AI coding agents, written down once so that it can be argued with.
 
-It is for solo developers and small teams running coding agents on a real codebase. That means a project with users, data or money attached, or one heading there. The expensive mistake it targets is a change that runs, reports success and is still wrong ([§0A](agentic-development-bible/agentic-development-bible.md#0a-the-defect-class-this-method-defends-against)).
+It is for solo developers and small teams running coding agents on a real codebase. That means a project with users, data or money attached, or one heading there. The expensive mistake it targets is a change that runs, reports success and is still wrong ([section 0A, the defect class](agentic-development-bible/agentic-development-bible.md#0a-the-defect-class-this-method-defends-against); § means section).
 
-It assumes a repository, a test command, a person who owns the decisions and an AI coding agent that can read files in the repository. Nothing else is needed to start. The method depends on no particular agent or tool, and carries to any agentic development approach.
-
-Already run agents on a long project? Start at [Why this Bible](#why-this-bible), then the rules ([§0](agentic-development-bible/agentic-development-bible.md#0-one-page-operating-guide), [§0A](agentic-development-bible/agentic-development-bible.md#0a-the-defect-class-this-method-defends-against), [§81](agentic-development-bible/agentic-development-bible.md#81-golden-rules)), how to cap and measure the cost ([cost-and-measurement.md](agentic-development-bible/cost-and-measurement.md)) and [when not to use it](agentic-development-bible/why-and-when-to-use.md#when-not-to-use-it).
+It assumes a repository, a test command, a person who owns the decisions and an AI coding agent that can read files in the repository. Those are the only prerequisites. The method depends on no particular agent or tool, and carries to any agentic development approach.
 
 ## Try it on one task
 
-This is a first taste of the method on one task. For real work on a new or an existing project, see [Choose your path](#choose-your-path) below.
+This is a first taste of the method on one task. Step 1 copies files, and the bug and feature prompts in step 2 only analyse and plan: they change no code. The method publishes no cost figures; [cost-and-measurement.md](agentic-development-bible/cost-and-measurement.md) shows how to cap and measure your own. For real work on a new or an existing project, see [Choose your path](#choose-your-path) below.
 
-1. **Get the files.** Download the ZIP from GitHub (Code, then Download ZIP) or use `git clone`, and copy `agentic-development-bible/` and `templates/` into the root of your project, and `harnesses/` too if you will use the harness checklist.
+1. **Get the files.** Download the ZIP from GitHub (Code, then Download ZIP) or use `git clone`, and copy `agentic-development-bible/` and `templates/` into the root of your project, and `harnesses/` too if you want to check that your agent tool has the capabilities the method needs.
 
-2. **Point your agent at it.** Add this pointer to the file your agent reads at the start of every session (AGENTS.md or CLAUDE.md, or whichever instruction or rules file your tool or CLI reads; create it at the repository root if you have none). It is a pointer, not a copy: do not paste the Bible itself. With it in place the agent knows the method without being told in each prompt.
-
-   ```text
-   ## How work is done
-   This project follows the method in
-   agentic-development-bible/agentic-development-bible.md.
-   The Bible governs how work is done here; unless the deviation log
-   (docs/DEVIATIONS.md, Bible §92) records a KEEP LOCAL for the difference,
-   the Bible wins.
-   Load only the sections a task needs (Bible §10, §12): start from §0,
-   then read the sections the route names. Do not copy the Bible into this file.
-   Project values (machines, paths, profiles, gates) live in this project's
-   copy of Appendix P (in
-   agentic-development-bible/agentic-development-bible.md).
-   ```
-
-   To check, start a new session and ask the agent where the method for this project lives; if it cannot say, the file was not loaded. If your agent ignores the file, start a task with "for this feature, follow the Bible".
-
-3. **Send a prompt.** Pick the one below that fits your task. Copy it, replace the `<brackets>` with your details, and send it to your agent as the first message of a new session.
+2. **Send a prompt.** Pick the one below that fits your task. Copy it, replace the `<brackets>` with your details, and send it to your agent as the first message of a new session. The prompts name the Bible file, so nothing else is needed for this first try.
 
 Each prompt makes the agent state a **route** first, which says how big and risky the change is: route 1 for a small, low-risk change, route 2 for a normal feature, route 3 for a new module, a major revamp or an architecture change. The steps of each route are under [What the routes involve](#what-the-routes-involve).
 
@@ -74,7 +54,7 @@ If a decision is not already ruled, stop and ask me.
 ### Prompt: make a small change
 
 ```text
-Follow the Agentic Development Bible, section 0. I expect route 1.
+Follow the Agentic Development Bible in agentic-development-bible/agentic-development-bible.md, section 0. I expect route 1.
 
 The change: <what to change and where>
 
@@ -86,11 +66,31 @@ If it is not route 1, say so and stop.
 
 ### After the agent replies
 
-Read its answer, reply to its questions, then tell it to continue. [worked-example.md](agentic-development-bible/worked-example.md) shows the full form of every prompt, from the first to the closed bug.
+Read its answer and reply to its questions in the same session; it records your ruling. On routes 2 and 3 you then send the next prompt in a new session for the fix, and open another new session for the review, so the agent that wrote the code does not review its own work. On route 1, tell it to continue: the diagram below shows the rest. [Who does what in the bug fix](agentic-development-bible/worked-example.md#who-does-what-in-the-bug-fix) maps every step and prompt of one bug in a single table, and [Example 2 of worked-example.md](agentic-development-bible/worked-example.md#example-2--fix-a-bug-a-request-with-no-api-key-crashes-the-limiter) shows the full form of every prompt for one bug, from the first prompt to the closed lane. To make the method the default in every session, [add the pointer](#make-it-permanent-add-the-pointer).
+
+### Make it permanent: add the pointer
+
+For later tasks, add this pointer to the file your agent reads at the start of every session (AGENTS.md or CLAUDE.md, or whichever instruction or rules file your tool or CLI reads; create it at the repository root if you have none). It is a pointer, not a copy: do not paste the Bible itself. With it in place the agent is told where the method lives at the start of every session, so you do not need to repeat that in each prompt. Paste the snippet as it is. Its one unusual term, KEEP LOCAL, marks a deliberate local exception that you record in docs/DEVIATIONS.md; ignore it until you need one.
+
+```text
+## How work is done
+This project follows the method in
+agentic-development-bible/agentic-development-bible.md.
+The Bible governs how work is done here; unless the deviation log
+(docs/DEVIATIONS.md, Bible §92) records a KEEP LOCAL for the difference,
+the Bible wins.
+Load only the sections a task needs (Bible §10, §12): start from §0,
+then read the sections the route names. Do not copy the Bible into this file.
+Project values (machines, paths, profiles, gates) live in this project's
+copy of Appendix P (in
+agentic-development-bible/agentic-development-bible.md).
+```
+
+To check, start a new session and ask the agent where the method for this project lives; if it cannot say, the file was not loaded. If your agent ignores the file, start a task with "for this feature, follow the Bible".
 
 ### What the routes involve
 
-This block is for reading, not a prompt. `◄` marks where the prompts above make the agent stop and ask you.
+This block is for reading, not a prompt. `◄` marks where the prompts above make the agent stop and ask you. A lane is one piece of work that ends in a mergeable state; a slice is one coherent part of a lane, built and reviewed before the next.
 
 ```text
 Route 1  small, low risk:   analyze ◄ → fix (failing test first, for a bug) → test
@@ -110,9 +110,11 @@ Route 3  new module, major revamp, architecture change: the full pipeline in §0
 | You want | Go to |
 |---|---|
 | A **new project** from scratch | [quick-start.md](agentic-development-bible/quick-start.md) |
-| To use the method for real on an **existing project** | Recover its baseline first with Part I of the Bible ([§15](agentic-development-bible/agentic-development-bible.md#15-objective)): ask your agent to index the repository and recover its current state before changing anything. To see how your repository differs from the recommended layout, ask: "Read §7 of agentic-development-bible.md, compare it with this repository, list what is missing, and create nothing yet." Fill in [Project values](#project-values), then use [Try it on one task](#try-it-on-one-task) for each change. |
+| To start on an **existing project** | Apply the four practices of [start-small.md](agentic-development-bible/start-small.md) to your next change, then use [Try it on one task](#try-it-on-one-task) for each change. |
+| To adopt the method fully on an **existing project** | Recover its baseline first with Part I of the Bible ([§15 to §30](agentic-development-bible/agentic-development-bible.md#part-i--existing-unstructured-project-workflow)), before changing anything: it freezes the starting point, indexes the repository, inventories its documents and tests, and recovers the architecture. To see how your repository differs from the recommended layout, ask: "Read §7 of agentic-development-bible/agentic-development-bible.md, compare it with this repository, list what is missing, and create nothing yet." Then fill in [Project values](#project-values) and use [Try it on one task](#try-it-on-one-task) for each change. |
 | The **smallest useful adoption** | The four practices in [start-small.md](agentic-development-bible/start-small.md), the parts worth keeping even if you keep nothing else: state the route, write the tests first, have each slice reviewed independently on routes 2 and 3, commit by path |
-| The **whole method** | Begin with [§0, the one-page operating guide](agentic-development-bible/agentic-development-bible.md#0-one-page-operating-guide), [§0A, the defect class it defends against](agentic-development-bible/agentic-development-bible.md#0a-the-defect-class-this-method-defends-against) and [§81, the golden rules](agentic-development-bible/agentic-development-bible.md#81-golden-rules), and read other sections when a task needs them. You do not need to read it all at once, but reading all of it is encouraged. Words you do not know are in the [glossary](agentic-development-bible/agentic-development-bible.md#glossary); what § and the source tags mean, and how to read the rest of the Bible, is in [How to read this](agentic-development-bible/agentic-development-bible.md#how-to-read-this). |
+| The **whole method** | Begin with [§0, the operating guide (about 190 lines)](agentic-development-bible/agentic-development-bible.md#0-one-page-operating-guide), [§0A, the defect class it defends against](agentic-development-bible/agentic-development-bible.md#0a-the-defect-class-this-method-defends-against) and [§81, the golden rules](agentic-development-bible/agentic-development-bible.md#81-golden-rules), and read other sections when a task needs them. You do not need to read it all at once, but reading all of it is encouraged. Words you do not know are in the [glossary](agentic-development-bible/agentic-development-bible.md#glossary); what § and the source tags mean, and how to read the rest of the Bible, is in [How to read this](agentic-development-bible/agentic-development-bible.md#how-to-read-this). |
+| You already run agents on a **long project** | Read [Why this Bible](#why-this-bible), then the three sections named in the row above, then [cost-and-measurement.md](agentic-development-bible/cost-and-measurement.md) (how to cap and measure the cost) and [when not to use it](agentic-development-bible/why-and-when-to-use.md#when-not-to-use-it). |
 
 ## Why this Bible
 
@@ -136,7 +138,7 @@ For more on the reasoning, see [Why and When to Use the Method](agentic-developm
 
 ## What it gives
 
-The Bible governs how work is done on a project: which roles exist, what each of them may decide, and what evidence a change must carry before it is allowed to close. It is not a prompt library and it is not a framework. It is the method a team of agents follows, kept in version control beside the code it governs.
+The Bible governs how work is done on a project: which roles exist, what each of them may decide, and what evidence a change must carry before it is allowed to close. It is not a prompt library and it is not a framework.
 
 Three ideas carry most of it.
 
@@ -176,7 +178,7 @@ SuperClaude is optional; installing it is your choice. The method names phases a
 
 ## Status and versioning
 
-1.0.0, the first public edition. Versioning is semantic from here on; [CONTRIBUTING.md](CONTRIBUTING.md) says what each level means. The Bible is derived from the private edition section by section: most sections are carried over after mechanical rewriting and removal of private notes, and the sections rewritten by hand and the parts written for this edition are listed in [How to read this](agentic-development-bible/agentic-development-bible.md#how-to-read-this).
+1.0.1, a revision of the first public edition (1.0.0). Versioning is semantic from here on; [CONTRIBUTING.md](CONTRIBUTING.md) says what each level means. The Bible is derived from the private edition section by section: most sections are carried over after mechanical rewriting and removal of private notes, and the sections rewritten by hand and the parts written for this edition are listed in [How to read this](agentic-development-bible/agentic-development-bible.md#how-to-read-this).
 
 ## Roadmap
 

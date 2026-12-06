@@ -1,6 +1,10 @@
 # Changelog
 
-## 1.0.0
+## 1.0.1 - 2026-12-06
+
+Editorial release; no rule changes. The README now starts with one task to try (get the files, send a prompt), then the choice of path, and the pointer for your agent's instruction file comes after the first task. Repeated passages are removed, the existing-project path is split into a light start and full adoption, and terms such as lane and slice are explained where they first appear. The two bug-fix prompts in the worked example match the README.
+
+## 1.0.0 - 2026-11-29
 
 First public edition. The method began as a private Bible; the README ([Status and versioning](README.md#status-and-versioning)) says how this edition was derived from it.
 
